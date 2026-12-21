@@ -1,0 +1,56 @@
+# Maintainer: Alitux
+pkgname=l-efcs-git
+_pkgname=L-EFECS
+pkgver=0.1.0.r12.g6f98739
+pkgrel=1
+pkgdesc="Native Linux editor for the M-VAVE MK-300 guitar pedal"
+arch=('x86_64')
+url="https://github.com/aaronsalinas318/L-EFECS"
+license=('MIT')
+depends=(
+  'alsa-lib'
+  'fontconfig'
+  'libglvnd'
+  'libx11'
+  'libxcursor'
+  'libxi'
+  'libxkbcommon'
+  'libxkbcommon-x11'
+  'vulkan-icd-loader'
+  'wayland'
+)
+makedepends=('cargo')
+provides=('l-efcs')
+conflicts=('l-efcs')
+source=("git+$url.git")
+sha256sums=('SKIP')
+
+pkgver() {
+  cd "$_pkgname"
+  local version
+  version=$(grep -m1 '^version' Cargo.toml | cut -d'"' -f2)
+  printf '%s.r%s.g%s' "$version" "$(git rev-list --count HEAD)" "$(git rev-parse --short HEAD)"
+}
+
+prepare() {
+  cd "$_pkgname"
+  cargo fetch --locked --target "$CARCH-unknown-linux-gnu"
+}
+
+build() {
+  cd "$_pkgname"
+  cargo build --release --locked --frozen
+}
+
+check() {
+  cd "$_pkgname"
+  cargo test --release --locked --frozen
+}
+
+package() {
+  cd "$_pkgname"
+  install -Dm755 target/release/l-efcs "$pkgdir/usr/bin/l-efcs"
+  install -Dm644 assets/l-efcs.png "$pkgdir/usr/share/icons/hicolor/256x256/apps/l-efcs.png"
+  install -Dm644 assets/l-efcs.desktop "$pkgdir/usr/share/applications/l-efcs.desktop"
+  install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+}

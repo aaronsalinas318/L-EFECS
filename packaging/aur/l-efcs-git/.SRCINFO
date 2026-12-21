@@ -1,0 +1,24 @@
+pkgbase = l-efcs-git
+	pkgdesc = Native Linux editor for the M-VAVE MK-300 guitar pedal
+	pkgver = 0.1.0.r12.g6f98739
+	pkgrel = 1
+	url = https://github.com/aaronsalinas318/L-EFECS
+	arch = x86_64
+	license = MIT
+	makedepends = cargo
+	depends = alsa-lib
+	depends = fontconfig
+	depends = libglvnd
+	depends = libx11
+	depends = libxcursor
+	depends = libxi
+	depends = libxkbcommon
+	depends = libxkbcommon-x11
+	depends = vulkan-icd-loader
+	depends = wayland
+	provides = l-efcs
+	conflicts = l-efcs
+	source = git+https://github.com/aaronsalinas318/L-EFECS.git
+	sha256sums = SKIP
+
+pkgname = l-efcs-git
